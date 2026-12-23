@@ -1,3 +1,3 @@
 # zubale-demo API contract
 
-### GET /dummy/items
+### GET /api/v1/dummy/:id
