@@ -2,29 +2,6 @@
 
 ## Tables
 
-### dummies
-
-Persisted `dummies` rows extracted from the service schema.
-
-**Data warehouse**
-
-| DW exposed | Participation |
-|------------|---------------|
-| No | none |
-
-| Column | Type | Nullable | Default | Description |
-|--------|------|----------|---------|-------------|
-| `description` | `text` | YES | — | Stored `description` value |
-| `id` | `uuid` | NO | `gen_random_uuid()` | Primary key |
-| `is_active` | `boolean` | YES | — | Stored `is_active` value |
-| `name` | `text` | YES | — | Stored `name` value |
-
-#### Indexes
-
-| Name | Columns | Type | Notes |
-|------|---------|------|-------|
-| `dummies_pkey` | `id` | PRIMARY KEY | |
-
 ### items
 
 Persisted `items` rows extracted from the service schema.
@@ -48,9 +25,9 @@ Persisted `items` rows extracted from the service schema.
 |------|---------|------|-------|
 | `items_pkey` | `id` | PRIMARY KEY | |
 
-### categories
+### purchase_orders
 
-Persisted `categories` rows extracted from the service schema.
+Persisted `purchase_orders` rows extracted from the service schema.
 
 **Data warehouse**
 
@@ -61,19 +38,19 @@ Persisted `categories` rows extracted from the service schema.
 | Column | Type | Nullable | Default | Description |
 |--------|------|----------|---------|-------------|
 | `created_at` | `timestamptz` | NO | `CURRENT_TIMESTAMP` | When the row was created |
-| `description` | `text` | YES | — | Stored `description` value |
 | `id` | `uuid` | NO | `gen_random_uuid()` | Primary key |
-| `name` | `text` | YES | — | Stored `name` value |
+| `status` | `text` | YES | — | Stored `status` value |
+| `supplier_id` | `uuid` | YES | — | Stored `supplier_id` value |
 
 #### Indexes
 
 | Name | Columns | Type | Notes |
 |------|---------|------|-------|
-| `categories_pkey` | `id` | PRIMARY KEY | |
+| `purchase_orders_pkey` | `id` | PRIMARY KEY | |
 
-### warehouses
+### suppliers
 
-Persisted `warehouses` rows extracted from the service schema.
+Persisted `suppliers` rows extracted from the service schema.
 
 **Data warehouse**
 
@@ -83,8 +60,8 @@ Persisted `warehouses` rows extracted from the service schema.
 
 | Column | Type | Nullable | Default | Description |
 |--------|------|----------|---------|-------------|
-| `code` | `text` | YES | — | Stored `code` value |
 | `created_at` | `timestamptz` | NO | `CURRENT_TIMESTAMP` | When the row was created |
+| `email` | `text` | YES | — | Stored `email` value |
 | `id` | `uuid` | NO | `gen_random_uuid()` | Primary key |
 | `name` | `text` | YES | — | Stored `name` value |
 
@@ -92,7 +69,6 @@ Persisted `warehouses` rows extracted from the service schema.
 
 | Name | Columns | Type | Notes |
 |------|---------|------|-------|
-| `warehouses_pkey` | `id` | PRIMARY KEY | |
-
+| `suppliers_pkey` | `id` | PRIMARY KEY | |
 
 

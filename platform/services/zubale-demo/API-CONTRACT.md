@@ -63,11 +63,34 @@ GET `/api/v1/items`.
 |--------|------|------|
 | `401` | `unauthorized` | Missing or invalid JWT |
 
-## Warehouses
+## Purchase-orders
 
-### GET /api/v1/warehouses
+### GET /api/v1/purchase-orders
 
-GET `/api/v1/warehouses`.
+GET `/api/v1/purchase-orders`.
+
+**Authentication:** Keycloak JWT unless the controller marks the route anonymous
+
+**Response (200):**
+
+```json
+{
+  "message": "Request completed successfully",
+  "data": {}
+}
+```
+
+**Errors:**
+
+| Status | Code | When |
+|--------|------|------|
+| `401` | `unauthorized` | Missing or invalid JWT |
+
+## Suppliers
+
+### GET /api/v1/suppliers
+
+GET `/api/v1/suppliers`.
 
 **Authentication:** Keycloak JWT unless the controller marks the route anonymous
 
