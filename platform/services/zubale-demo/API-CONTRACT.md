@@ -98,3 +98,48 @@ Readiness probe. Returns `200` when the check succeeds.
 
 **Errors:** `503` — a dependency required for traffic is not ready.
 
+## Categories
+
+### GET /api/v1/categories
+
+GET `/api/v1/categories`.
+
+**Authentication:** Keycloak JWT unless the controller marks the route anonymous
+
+**Response (200):**
+
+```json
+{
+  "message": "Request completed successfully",
+  "data": {}
+}
+```
+
+**Errors:**
+
+| Status | Code | When |
+|--------|------|------|
+| `401` | `unauthorized` | Missing or invalid JWT |
+
+## Items
+
+### GET /api/v1/items
+
+GET `/api/v1/items`.
+
+**Authentication:** Keycloak JWT unless the controller marks the route anonymous
+
+**Response (200):**
+
+```json
+{
+  "message": "Request completed successfully",
+  "data": {}
+}
+```
+
+**Errors:**
+
+| Status | Code | When |
+|--------|------|------|
+| `401` | `unauthorized` | Missing or invalid JWT |
