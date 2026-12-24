@@ -71,4 +71,52 @@ Persisted `suppliers` rows extracted from the service schema.
 |------|---------|------|-------|
 | `suppliers_pkey` | `id` | PRIMARY KEY | |
 
+### returns
+
+Persisted `returns` rows extracted from the service schema.
+
+**Data warehouse**
+
+| DW exposed | Participation |
+|------------|---------------|
+| No | none |
+
+| Column | Type | Nullable | Default | Description |
+|--------|------|----------|---------|-------------|
+| `created_at` | `timestamptz` | NO | `CURRENT_TIMESTAMP` | When the row was created |
+| `id` | `uuid` | NO | `gen_random_uuid()` | Primary key |
+| `reason` | `text` | YES | — | Stored `reason` value |
+| `shipment_id` | `uuid` | YES | — | Stored `shipment_id` value |
+
+#### Indexes
+
+| Name | Columns | Type | Notes |
+|------|---------|------|-------|
+| `returns_pkey` | `id` | PRIMARY KEY | |
+
+### shipments
+
+Persisted `shipments` rows extracted from the service schema.
+
+**Data warehouse**
+
+| DW exposed | Participation |
+|------------|---------------|
+| No | none |
+
+| Column | Type | Nullable | Default | Description |
+|--------|------|----------|---------|-------------|
+| `created_at` | `timestamptz` | NO | `CURRENT_TIMESTAMP` | When the row was created |
+| `id` | `uuid` | NO | `gen_random_uuid()` | Primary key |
+| `status` | `text` | YES | — | Stored `status` value |
+| `tracking_code` | `text` | YES | — | Stored `tracking_code` value |
+
+#### Indexes
+
+| Name | Columns | Type | Notes |
+|------|---------|------|-------|
+| `shipments_pkey` | `id` | PRIMARY KEY | |
+
+
+
 

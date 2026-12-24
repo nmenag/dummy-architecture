@@ -108,3 +108,49 @@ GET `/api/v1/suppliers`.
 | Status | Code | When |
 |--------|------|------|
 | `401` | `unauthorized` | Missing or invalid JWT |
+
+## Returns
+
+### GET /api/v1/returns
+
+GET `/api/v1/returns`.
+
+**Authentication:** Keycloak JWT unless the controller marks the route anonymous
+
+**Response (200):**
+
+```json
+{
+  "message": "Request completed successfully",
+  "data": {}
+}
+```
+
+**Errors:**
+
+| Status | Code | When |
+|--------|------|------|
+| `401` | `unauthorized` | Missing or invalid JWT |
+
+## Shipments
+
+### GET /api/v1/shipments
+
+GET `/api/v1/shipments`.
+
+**Authentication:** Keycloak JWT unless the controller marks the route anonymous
+
+**Response (200):**
+
+```json
+{
+  "message": "Request completed successfully",
+  "data": {}
+}
+```
+
+**Errors:**
+
+| Status | Code | When |
+|--------|------|------|
+| `401` | `unauthorized` | Missing or invalid JWT |
