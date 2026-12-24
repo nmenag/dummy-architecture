@@ -117,6 +117,54 @@ Persisted `shipments` rows extracted from the service schema.
 |------|---------|------|-------|
 | `shipments_pkey` | `id` | PRIMARY KEY | |
 
+### invoices
+
+Persisted `invoices` rows extracted from the service schema.
+
+**Data warehouse**
+
+| DW exposed | Participation |
+|------------|---------------|
+| No | none |
+
+| Column | Type | Nullable | Default | Description |
+|--------|------|----------|---------|-------------|
+| `created_at` | `timestamptz` | NO | `CURRENT_TIMESTAMP` | When the row was created |
+| `id` | `uuid` | NO | `gen_random_uuid()` | Primary key |
+| `number` | `text` | YES | — | Stored `number` value |
+| `total_cents` | `text` | YES | — | Stored `total_cents` value |
+
+#### Indexes
+
+| Name | Columns | Type | Notes |
+|------|---------|------|-------|
+| `invoices_pkey` | `id` | PRIMARY KEY | |
+
+### payments
+
+Persisted `payments` rows extracted from the service schema.
+
+**Data warehouse**
+
+| DW exposed | Participation |
+|------------|---------------|
+| No | none |
+
+| Column | Type | Nullable | Default | Description |
+|--------|------|----------|---------|-------------|
+| `amount_cents` | `text` | YES | — | Stored `amount_cents` value |
+| `created_at` | `timestamptz` | NO | `CURRENT_TIMESTAMP` | When the row was created |
+| `id` | `uuid` | NO | `gen_random_uuid()` | Primary key |
+| `invoice_id` | `uuid` | YES | — | Stored `invoice_id` value |
+
+#### Indexes
+
+| Name | Columns | Type | Notes |
+|------|---------|------|-------|
+| `payments_pkey` | `id` | PRIMARY KEY | |
+
+
+
 
 
 
