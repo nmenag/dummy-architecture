@@ -163,8 +163,144 @@ Persisted `payments` rows extracted from the service schema.
 |------|---------|------|-------|
 | `payments_pkey` | `id` | PRIMARY KEY | |
 
+### customers
 
+Persisted `customers` rows extracted from the service schema.
 
+**Data warehouse**
 
+| DW exposed | Participation |
+|------------|---------------|
+| No | none |
 
+| Column | Type | Nullable | Default | Description |
+|--------|------|----------|---------|-------------|
+| `created_at` | `timestamptz` | NO | `CURRENT_TIMESTAMP` | When the row was created |
+| `email` | `text` | YES | — | Stored `email` value |
+| `id` | `uuid` | NO | `gen_random_uuid()` | Primary key |
+| `name` | `text` | YES | — | Stored `name` value |
 
+#### Indexes
+
+| Name | Columns | Type | Notes |
+|------|---------|------|-------|
+| `customers_pkey` | `id` | PRIMARY KEY | |
+
+### discounts
+
+Persisted `discounts` rows extracted from the service schema.
+
+**Data warehouse**
+
+| DW exposed | Participation |
+|------------|---------------|
+| No | none |
+
+| Column | Type | Nullable | Default | Description |
+|--------|------|----------|---------|-------------|
+| `code` | `text` | YES | — | Stored `code` value |
+| `created_at` | `timestamptz` | NO | `CURRENT_TIMESTAMP` | When the row was created |
+| `customer_id` | `uuid` | NO | `gen_random_uuid()` | Primary key |
+| `id` | `uuid` | YES | — | Stored `id` value |
+| `percent_off` | `text` | YES | — | Stored `percent_off` value |
+
+#### Indexes
+
+| Name | Columns | Type | Notes |
+|------|---------|------|-------|
+| `discounts_pkey` | `customer_id` | PRIMARY KEY | |
+
+### notifications
+
+Persisted `notifications` rows extracted from the service schema.
+
+**Data warehouse**
+
+| DW exposed | Participation |
+|------------|---------------|
+| No | none |
+
+| Column | Type | Nullable | Default | Description |
+|--------|------|----------|---------|-------------|
+| `channel` | `text` | YES | — | Stored `channel` value |
+| `created_at` | `timestamptz` | NO | `CURRENT_TIMESTAMP` | When the row was created |
+| `customer_id` | `uuid` | NO | `gen_random_uuid()` | Primary key |
+| `id` | `uuid` | YES | — | Stored `id` value |
+| `message` | `text` | YES | — | Stored `message` value |
+
+#### Indexes
+
+| Name | Columns | Type | Notes |
+|------|---------|------|-------|
+| `notifications_pkey` | `customer_id` | PRIMARY KEY | |
+
+### reviews
+
+Persisted `reviews` rows extracted from the service schema.
+
+**Data warehouse**
+
+| DW exposed | Participation |
+|------------|---------------|
+| No | none |
+
+| Column | Type | Nullable | Default | Description |
+|--------|------|----------|---------|-------------|
+| `comment` | `text` | YES | — | Stored `comment` value |
+| `created_at` | `timestamptz` | NO | `CURRENT_TIMESTAMP` | When the row was created |
+| `customer_id` | `uuid` | NO | `gen_random_uuid()` | Primary key |
+| `id` | `uuid` | YES | — | Stored `id` value |
+| `rating` | `text` | YES | — | Stored `rating` value |
+
+#### Indexes
+
+| Name | Columns | Type | Notes |
+|------|---------|------|-------|
+| `reviews_pkey` | `customer_id` | PRIMARY KEY | |
+
+### subscriptions
+
+Persisted `subscriptions` rows extracted from the service schema.
+
+**Data warehouse**
+
+| DW exposed | Participation |
+|------------|---------------|
+| No | none |
+
+| Column | Type | Nullable | Default | Description |
+|--------|------|----------|---------|-------------|
+| `created_at` | `timestamptz` | NO | `CURRENT_TIMESTAMP` | When the row was created |
+| `customer_id` | `uuid` | NO | `gen_random_uuid()` | Primary key |
+| `id` | `uuid` | YES | — | Stored `id` value |
+| `plan` | `text` | YES | — | Stored `plan` value |
+| `status` | `text` | YES | — | Stored `status` value |
+
+#### Indexes
+
+| Name | Columns | Type | Notes |
+|------|---------|------|-------|
+| `subscriptions_pkey` | `customer_id` | PRIMARY KEY | |
+
+### wishlists
+
+Persisted `wishlists` rows extracted from the service schema.
+
+**Data warehouse**
+
+| DW exposed | Participation |
+|------------|---------------|
+| No | none |
+
+| Column | Type | Nullable | Default | Description |
+|--------|------|----------|---------|-------------|
+| `created_at` | `timestamptz` | NO | `CURRENT_TIMESTAMP` | When the row was created |
+| `customer_id` | `uuid` | NO | `gen_random_uuid()` | Primary key |
+| `id` | `uuid` | YES | — | Stored `id` value |
+| `name` | `text` | YES | — | Stored `name` value |
+
+#### Indexes
+
+| Name | Columns | Type | Notes |
+|------|---------|------|-------|
+| `wishlists_pkey` | `customer_id` | PRIMARY KEY | |

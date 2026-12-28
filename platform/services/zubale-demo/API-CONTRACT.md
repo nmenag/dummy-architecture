@@ -200,3 +200,141 @@ GET `/api/v1/payments`.
 | Status | Code | When |
 |--------|------|------|
 | `401` | `unauthorized` | Missing or invalid JWT |
+
+## Customers
+
+### GET /api/v1/customers
+
+GET `/api/v1/customers`.
+
+**Authentication:** Keycloak JWT unless the controller marks the route anonymous
+
+**Response (200):**
+
+```json
+{
+  "message": "Request completed successfully",
+  "data": {}
+}
+```
+
+**Errors:**
+
+| Status | Code | When |
+|--------|------|------|
+| `401` | `unauthorized` | Missing or invalid JWT |
+
+## Discounts
+
+### GET /api/v1/discounts
+
+GET `/api/v1/discounts`.
+
+**Authentication:** Keycloak JWT unless the controller marks the route anonymous
+
+**Response (200):**
+
+```json
+{
+  "message": "Request completed successfully",
+  "data": {}
+}
+```
+
+**Errors:**
+
+| Status | Code | When |
+|--------|------|------|
+| `401` | `unauthorized` | Missing or invalid JWT |
+
+## Notifications
+
+### GET /api/v1/notifications
+
+GET `/api/v1/notifications`.
+
+**Authentication:** Keycloak JWT unless the controller marks the route anonymous
+
+**Response (200):**
+
+```json
+{
+  "message": "Request completed successfully",
+  "data": {}
+}
+```
+
+**Errors:**
+
+| Status | Code | When |
+|--------|------|------|
+| `401` | `unauthorized` | Missing or invalid JWT |
+
+## Reviews
+
+### GET /api/v1/reviews
+
+GET `/api/v1/reviews`.
+
+**Authentication:** Keycloak JWT unless the controller marks the route anonymous
+
+**Response (200):**
+
+```json
+{
+  "message": "Request completed successfully",
+  "data": {}
+}
+```
+
+**Errors:**
+
+| Status | Code | When |
+|--------|------|------|
+| `401` | `unauthorized` | Missing or invalid JWT |
+
+## Subscriptions
+
+### GET /api/v1/subscriptions
+
+GET `/api/v1/subscriptions`.
+
+**Authentication:** Keycloak JWT unless the controller marks the route anonymous
+
+**Response (200):**
+
+```json
+{
+  "message": "Request completed successfully",
+  "data": {}
+}
+```
+
+**Errors:**
+
+| Status | Code | When |
+|--------|------|------|
+| `401` | `unauthorized` | Missing or invalid JWT |
+
+## Wishlists
+
+### GET /api/v1/wishlists
+
+GET `/api/v1/wishlists`.
+
+**Authentication:** Keycloak JWT unless the controller marks the route anonymous
+
+**Response (200):**
+
+```json
+{
+  "message": "Request completed successfully",
+  "data": {}
+}
+```
+
+**Errors:**
+
+| Status | Code | When |
+|--------|------|------|
+| `401` | `unauthorized` | Missing or invalid JWT |
