@@ -71,29 +71,6 @@ Persisted `suppliers` rows extracted from the service schema.
 |------|---------|------|-------|
 | `suppliers_pkey` | `id` | PRIMARY KEY | |
 
-### returns
-
-Persisted `returns` rows extracted from the service schema.
-
-**Data warehouse**
-
-| DW exposed | Participation |
-|------------|---------------|
-| No | none |
-
-| Column | Type | Nullable | Default | Description |
-|--------|------|----------|---------|-------------|
-| `created_at` | `timestamptz` | NO | `CURRENT_TIMESTAMP` | When the row was created |
-| `id` | `uuid` | NO | `gen_random_uuid()` | Primary key |
-| `reason` | `text` | YES | — | Stored `reason` value |
-| `shipment_id` | `uuid` | YES | — | Stored `shipment_id` value |
-
-#### Indexes
-
-| Name | Columns | Type | Notes |
-|------|---------|------|-------|
-| `returns_pkey` | `id` | PRIMARY KEY | |
-
 ### shipments
 
 Persisted `shipments` rows extracted from the service schema.
@@ -282,9 +259,32 @@ Persisted `subscriptions` rows extracted from the service schema.
 |------|---------|------|-------|
 | `subscriptions_pkey` | `customer_id` | PRIMARY KEY | |
 
-### wishlists
+### coupons
 
-Persisted `wishlists` rows extracted from the service schema.
+Persisted `coupons` rows extracted from the service schema.
+
+**Data warehouse**
+
+| DW exposed | Participation |
+|------------|---------------|
+| No | none |
+
+| Column | Type | Nullable | Default | Description |
+|--------|------|----------|---------|-------------|
+| `code` | `text` | YES | — | Stored `code` value |
+| `created_at` | `timestamptz` | NO | `CURRENT_TIMESTAMP` | When the row was created |
+| `discount_cents` | `text` | YES | — | Stored `discount_cents` value |
+| `id` | `uuid` | NO | `gen_random_uuid()` | Primary key |
+
+#### Indexes
+
+| Name | Columns | Type | Notes |
+|------|---------|------|-------|
+| `coupons_pkey` | `id` | PRIMARY KEY | |
+
+### loyalty_points
+
+Persisted `loyalty_points` rows extracted from the service schema.
 
 **Data warehouse**
 
@@ -297,10 +297,10 @@ Persisted `wishlists` rows extracted from the service schema.
 | `created_at` | `timestamptz` | NO | `CURRENT_TIMESTAMP` | When the row was created |
 | `customer_id` | `uuid` | NO | `gen_random_uuid()` | Primary key |
 | `id` | `uuid` | YES | — | Stored `id` value |
-| `name` | `text` | YES | — | Stored `name` value |
+| `points` | `text` | YES | — | Stored `points` value |
 
 #### Indexes
 
 | Name | Columns | Type | Notes |
 |------|---------|------|-------|
-| `wishlists_pkey` | `customer_id` | PRIMARY KEY | |
+| `loyalty_points_pkey` | `customer_id` | PRIMARY KEY | |

@@ -109,29 +109,6 @@ GET `/api/v1/suppliers`.
 |--------|------|------|
 | `401` | `unauthorized` | Missing or invalid JWT |
 
-## Returns
-
-### GET /api/v1/returns
-
-GET `/api/v1/returns`.
-
-**Authentication:** Keycloak JWT unless the controller marks the route anonymous
-
-**Response (200):**
-
-```json
-{
-  "message": "Request completed successfully",
-  "data": {}
-}
-```
-
-**Errors:**
-
-| Status | Code | When |
-|--------|------|------|
-| `401` | `unauthorized` | Missing or invalid JWT |
-
 ## Shipments
 
 ### GET /api/v1/shipments
@@ -316,11 +293,34 @@ GET `/api/v1/subscriptions`.
 |--------|------|------|
 | `401` | `unauthorized` | Missing or invalid JWT |
 
-## Wishlists
+## Coupons
 
-### GET /api/v1/wishlists
+### GET /api/v1/coupons
 
-GET `/api/v1/wishlists`.
+GET `/api/v1/coupons`.
+
+**Authentication:** Keycloak JWT unless the controller marks the route anonymous
+
+**Response (200):**
+
+```json
+{
+  "message": "Request completed successfully",
+  "data": {}
+}
+```
+
+**Errors:**
+
+| Status | Code | When |
+|--------|------|------|
+| `401` | `unauthorized` | Missing or invalid JWT |
+
+## Loyalty-points
+
+### GET /api/v1/loyalty-points
+
+GET `/api/v1/loyalty-points`.
 
 **Authentication:** Keycloak JWT unless the controller marks the route anonymous
 
