@@ -187,30 +187,6 @@ Persisted `discounts` rows extracted from the service schema.
 |------|---------|------|-------|
 | `discounts_pkey` | `customer_id` | PRIMARY KEY | |
 
-### notifications
-
-Persisted `notifications` rows extracted from the service schema.
-
-**Data warehouse**
-
-| DW exposed | Participation |
-|------------|---------------|
-| No | none |
-
-| Column | Type | Nullable | Default | Description |
-|--------|------|----------|---------|-------------|
-| `channel` | `text` | YES | — | Stored `channel` value |
-| `created_at` | `timestamptz` | NO | `CURRENT_TIMESTAMP` | When the row was created |
-| `customer_id` | `uuid` | NO | `gen_random_uuid()` | Primary key |
-| `id` | `uuid` | YES | — | Stored `id` value |
-| `message` | `text` | YES | — | Stored `message` value |
-
-#### Indexes
-
-| Name | Columns | Type | Notes |
-|------|---------|------|-------|
-| `notifications_pkey` | `customer_id` | PRIMARY KEY | |
-
 ### reviews
 
 Persisted `reviews` rows extracted from the service schema.
@@ -259,9 +235,9 @@ Persisted `subscriptions` rows extracted from the service schema.
 |------|---------|------|-------|
 | `subscriptions_pkey` | `customer_id` | PRIMARY KEY | |
 
-### coupons
+### gift_cards
 
-Persisted `coupons` rows extracted from the service schema.
+Persisted `gift_cards` rows extracted from the service schema.
 
 **Data warehouse**
 
@@ -271,16 +247,16 @@ Persisted `coupons` rows extracted from the service schema.
 
 | Column | Type | Nullable | Default | Description |
 |--------|------|----------|---------|-------------|
+| `balance_cents` | `text` | YES | — | Stored `balance_cents` value |
 | `code` | `text` | YES | — | Stored `code` value |
 | `created_at` | `timestamptz` | NO | `CURRENT_TIMESTAMP` | When the row was created |
-| `discount_cents` | `text` | YES | — | Stored `discount_cents` value |
 | `id` | `uuid` | NO | `gen_random_uuid()` | Primary key |
 
 #### Indexes
 
 | Name | Columns | Type | Notes |
 |------|---------|------|-------|
-| `coupons_pkey` | `id` | PRIMARY KEY | |
+| `gift_cards_pkey` | `id` | PRIMARY KEY | |
 
 ### loyalty_points
 
@@ -304,3 +280,26 @@ Persisted `loyalty_points` rows extracted from the service schema.
 | Name | Columns | Type | Notes |
 |------|---------|------|-------|
 | `loyalty_points_pkey` | `customer_id` | PRIMARY KEY | |
+
+### referrals
+
+Persisted `referrals` rows extracted from the service schema.
+
+**Data warehouse**
+
+| DW exposed | Participation |
+|------------|---------------|
+| No | none |
+
+| Column | Type | Nullable | Default | Description |
+|--------|------|----------|---------|-------------|
+| `created_at` | `timestamptz` | NO | `CURRENT_TIMESTAMP` | When the row was created |
+| `id` | `uuid` | NO | `gen_random_uuid()` | Primary key |
+| `referred_email` | `text` | YES | — | Stored `referred_email` value |
+| `referrer_customer_id` | `uuid` | YES | — | Stored `referrer_customer_id` value |
+
+#### Indexes
+
+| Name | Columns | Type | Notes |
+|------|---------|------|-------|
+| `referrals_pkey` | `id` | PRIMARY KEY | |
